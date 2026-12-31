@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:id="@+id/tvSettingsTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_title"
+            android:textColor="@color/text_primary"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <!-- ================= API 키 ================= -->
+        <TextView
+            style="@style/Torres.Text.Section"
+            android:text="1. API 키 (기기에만 암호화 저장)" />
+
+        <TextView
+            style="@style/Torres.Text.Label"
+            android:text="Groq API 키 (음성 인식 Whisper · 비우면 Gemini로 대체)" />
+
+        <EditText
+            android:id="@+id/etGroqKey"
+            style="@style/Torres.EditText"
+            android:hint="Groq API 키 붙여넣기"
+            android:inputType="textPassword"
+            android:importantForAutofill="no" />
+
+        <TextView
+            style="@style/Torres.Text.Label"
+            android:text="Gemini API 키 (AI 두뇌 · 답변과 명령 해석 · Gemini 목소리 TTS)" />
+
+        <EditText
+            android:id="@+id/etGeminiKey"
+            style="@style/Torres.EditText"
+            android:hint="Gemini API 키 붙여넣기"
+            android:inputType="textPassword"
+            android:importantForAutofill="no" />
+
+        <TextView
+            style="@style/Torres.Text.Label"
+            android:text="Gemini 모델 이름 (기본 gemini-3.5-flash-lite)" />
+
+        <EditText
+            android:id="@+id/etGeminiModel"
+            style="@style/Torres.EditText"
+            android:hint="gemini-3.5-flash-lite"
+            android:inputType="text"
+            android:importantForAutofill="no" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTestConnection"
+            style="@style/Widget.TorresAI.Button"
+            android:layout_marginTop="14dp"
+            android:text="연결 테스트" />
+
+        <!-- ================= 깨우기 단어 ================= -->
+        <TextView
+            style="@style/Torres.Text.Section"
+            android:text="2. 깨우기 단어" />
+
+        <TextView
+            style="@style/Torres.Text.Label"
+            android:text="깨우기 단어 (기본: 토레스 — 자유롭게 바꿀 수 있음)" />
+
+        <EditText
+            android:id="@+id/etWakeWord"
+            style="@style/Torres.EditText"
+            android:hint="토레스"
+            android:inputType="text"
+            android:importantForAutofill="no" />
+
+        <TextView
+            style="@style/Torres.Text.Label"
+            android:text="인식 별칭 (쉼표로 구분 · 비슷하게 들리는 표현)" />
+
+        <EditText
+            android:id="@+id/etAliases"
+            style="@style/Torres.EditText"
+            android:hint="토레스, 또레스, 토레쓰, 툴레스, 토래스, 도레스, 포레스, 토레수"
+            android:inputType="text"
+            android:importantForAutofill="no" />
+
+        <TextView
+            style="@style/Torres.Text.Label"
+            android:text="기본 내비 앱 (발화에서 앱을 지정하지 않았을 때 사용 · 예: “청주시청으로 가줘”)" />
+
+        <RadioGroup
+            android:id="@+id/rgNavApp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/rbNavTmap"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="티맵 (tmap:// 검색·경로)"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/rbNavKakao"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="카카오내비 (좌표 딥링크 시도 · 검색어는 앱 열기)"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/rbNavNaver"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="네이버지도 (nmap:// 검색·차량 경로)"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+
+        </RadioGroup>
+
+        <TextView
+            style="@style/Torres.Text.Label"
+            android:text="깨우기 엔진 모드" />
+
+        <RadioGroup
+            android:id="@+id/rgEngine"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/rbVosk"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="Vosk 오프라인 (한국어 모델 있을 때 · 완전 오프라인)"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/rbSpeech"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="SpeechRecognizer 대기 (Android 음성인식 반복 · 모델 불필요)"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/rbButton"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="버튼 전용 (화면 위 마이크 버튼만 사용)"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+
+        </RadioGroup>
+
+        <!-- ================= 감도/타이밍 ================= -->
+        <TextView
+            style="@style/Torres.Text.Section"
+            android:text="3. 감도 · 타이밍 · 음성" />
+
+        <TextView
+            android:id="@+id/tvSensitivityLabel"
+            style="@style/Torres.Text.Label"
+            android:text="마이크 감도: 60 (높을수록 작은 소리도 인식)" />
+
+        <SeekBar
+            android:id="@+id/sbSensitivity"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:max="100" />
+
+        <TextView
+            android:id="@+id/tvCooldownLabel"
+            style="@style/Torres.Text.Label"
+            android:text="재호출 쿨다운: 1.5초" />
+
+        <SeekBar
+            android:id="@+id/sbCooldown"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:max="60" />
+
+        <TextView
+            android:id="@+id/tvSilenceLabel"
+            style="@style/Torres.Text.Label"
+            android:text="말 끝 침묵 대기: 1.2초" />
+
+        <SeekBar
+            android:id="@+id/sbSilence"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:max="40" />
+
+        <TextView
+            style="@style/Torres.Text.Label"
+            android:text="답변 목소리 엔진" />
+
+        <RadioGroup
+            android:id="@+id/rgTtsEngine"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/rbTtsGemini"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="Gemini AI 목소리 (추천 · 밝고 맑은 한국어 여성)"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/rbTtsAndroid"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="Android 기본 TTS (기계음 · 오프라인)"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+
+        </RadioGroup>
+
+        <TextView
+            style="@style/Torres.Text.Label"
+            android:text="Gemini 목소리 (엔진이 Gemini일 때 · 실패·키 없음 시 자동으로 Android TTS로 대체)" />
+
+        <Spinner
+            android:id="@+id/spGeminiVoice"
+            style="@style/Torres.Spinner" />
+
+        <TextView
+            android:id="@+id/tvTtsSpeedLabel"
+            style="@style/Torres.Text.Label"
+            android:text="TTS 말하기 속도: 1.00배" />
+
+        <SeekBar
+            android:id="@+id/sbTtsSpeed"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:max="110" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/swPaused"
+            style="@style/Torres.Switch"
+            android:text="깨우기 단어 대기 일시정지 (로드 노이즈/음악이 클 때)" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/swAutoStart"
+            style="@style/Torres.Switch"
+            android:text="부팅 후 자동 시작 (앱을 열어 둔 적이 있는 기기에서)" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/swLocalTts"
+            style="@style/Torres.Switch"
+            android:text="로컬 명령도 짧게 음성 확인 말하기" />
+
+        <!-- ================= 테스트 ================= -->
+        <TextView
+            style="@style/Torres.Text.Section"
+            android:text="4. 테스트" />
+
+        <TextView
+            style="@style/Torres.Text.Label"
+            android:text="로컬 명령 테스트 문장 (AI 호출 없이 즉시 실행되는지 확인)" />
+
+        <EditText
+            android:id="@+id/etLocalTest"
+            style="@style/Torres.EditText"
+            android:hint="예: 볼륨 올려 / 유튜브 틀어줘 / 청주시청으로 가줘"
+            android:inputType="text"
+            android:importantForAutofill="no" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTestLocal"
+                style="@style/Widget.TorresAI.Button.Small"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="로컬 명령 테스트" />
+
+            <Space
+                android:layout_width="12dp"
+                android:layout_height="1dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTestNav"
+                style="@style/Widget.TorresAI.Button.Small"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="내비 테스트 (청주시청)" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTestTts"
+            style="@style/Widget.TorresAI.Button.Small"
+            android:layout_width="match_parent"
+            android:layout_marginTop="12dp"
+            android:text="목소리 테스트 (현재 입력값으로 말해보기)" />
+
+        <TextView
+            android:id="@+id/tvTestResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:text="테스트 결과가 여기에 표시됩니다."
+            android:textColor="@color/text_primary"
+            android:textSize="15sp" />
+
+        <!-- ================= 권한 ================= -->
+        <TextView
+            style="@style/Torres.Text.Section"
+            android:text="5. 권한 체크리스트" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvMicStatus"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="마이크: 확인 중"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMic"
+                style="@style/Widget.TorresAI.Button.Small"
+                android:text="허용" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvOverlayStatus"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="다른 앱 위에 표시: 확인 중"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnOverlay"
+                style="@style/Widget.TorresAI.Button.Small"
+                android:text="설정 열기" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvAccessStatus"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="접근성 서비스: 확인 중"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAccess"
+                style="@style/Widget.TorresAI.Button.Small"
+                android:text="설정 열기" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvBatteryStatus"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="배터리 최적화 제외: 확인 중"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBattery"
+                style="@style/Widget.TorresAI.Button.Small"
+                android:text="요청" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvNotifStatus"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="알림: 확인 중"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnNotif"
+                style="@style/Widget.TorresAI.Button.Small"
+                android:text="허용" />
+
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSave"
+            style="@style/Widget.TorresAI.Button"
+            android:layout_marginTop="28dp"
+            android:layout_marginBottom="16dp"
+            android:text="설정 저장" />
+
+    </LinearLayout>
+
+</ScrollView>

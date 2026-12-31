@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">토레스 AI v2</string>
+    <string name="settings_title">토레스 AI v2 설정</string>
+    <string name="main_subtitle">M-Stick 4 차량용 음성 비서 · 깨우기 단어 “토레스”</string>
+
+    <string name="btn_start">서비스 시작</string>
+    <string name="btn_stop">서비스 중지</string>
+    <string name="btn_listen">바로 듣기 (마이크 버튼)</string>
+    <string name="btn_settings">서비스 설정 (API 키 · 깨우기 단어)</string>
+    <string name="btn_perms">권한 설정</string>
+
+    <string name="state_idle">대기</string>
+    <string name="state_listening">듣는중</string>
+    <string name="state_thinking">생각중</string>
+    <string name="state_speaking">말하는중</string>
+    <string name="state_paused">정지</string>
+    <string name="state_error">오류</string>
+
+    <string name="accessibility_label">토레스 AI 화면 제어</string>
+    <string name="accessibility_description">음성 명령으로 홈, 뒤로가기, 최근 앱, 알림, 화면 분할, 스크롤, 화면 글자 누르기를 수행하기 위해 사용됩니다. 화면 내용을 외부로 전송하지 않습니다.</string>
+</resources>
